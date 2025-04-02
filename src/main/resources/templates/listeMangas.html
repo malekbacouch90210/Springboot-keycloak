@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<link rel="stylesheet" type="text/css" href="webjars/bootstrap/4.3.1/css/bootstrap.min.css" />
+
+<head>
+	<meta charset="utf-8">
+	<title>Liste des Mangas</title>
+</head>
+
+<body>
+	<div class="container mt-5">
+		<div class="card">
+			<div class="card-header">
+				Liste des Mangas
+			</div>
+			<div class="card-body">
+
+				<table class="table table-striped">
+					<tr>
+						<th>ID</th>
+						<th>Nom Manga</th>
+						<th>Prix</th>
+					</tr>
+					<tr th:each="m:${mangas}">
+						<td th:text="${m.idManga}"></td>
+						<td th:text="${m.nomManga}"></td>
+						<td th:text="${m.prixManga}"></td>
+					</tr>
+				</table>
+			</div>
+		</div>
+	</div>
+</body>
+
+</html>
