@@ -8,22 +8,24 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.domain.Page;
 
+import com.malek.mangas.entities.Demographie;
 import com.malek.mangas.entities.Manga;
 import com.malek.mangas.repos.MangaRepository;
 import com.malek.mangas.service.MangaService;
+
 
 @SpringBootTest
 class MangasApplicationTests {
 	@Autowired
 	private MangaRepository mangaRepository;
 	 
-	@Autowired
-	private MangaService mangaService;
+	
+	
 	
 
 	@Test
 	public void testCreateManga() {
-		Manga manga = new Manga("Attack on titan", 11.99, new Date());
+		Manga manga = new Manga("HunterXhunter", 9.75, new Date());
 		mangaRepository.save(manga);
 	}
 
@@ -54,18 +56,70 @@ class MangasApplicationTests {
 	}
 	
 	@Test
-	public void testFindByNomMangaContains() {
-	    Page<Manga> mangas = MangaService.getAllMangasParPage(0, 2);
-	    System.out.println(mangas.getSize());
-	    System.out.println(mangas.getTotalElements());
-	    System.out.println(mangas.getTotalPages());
-	    mangas.getContent().forEach(m -> {System.out.println(m.toString()); });
-	    /*ou bien
-	    for (Manga m : mangas)
-	    {
+	public void testFindByNomManga() {
+	    List<Manga> mangas = mangaRepository.findByNomManga("One Piece");
+	    for (Manga m : mangas) {
 	        System.out.println(m);
-	    } */
+	    }
 	}
+	@Test
+	public void testFindByNomMangaContains() {
+	    List<Manga> mangas = mangaRepository.findByNomMangaContains("t");
+	    for (Manga m : mangas) {
+	        System.out.println(m);
+	    }
+	}
+	@Test
+	public void testFindByNomPrix() {
+	    List<Manga> mangas = mangaRepository.findByNomPrix("Attack on titan", 9.0);
+	    for (Manga m : mangas) {
+	        System.out.println(m);
+	    }
+	}
+	
+	@Test
+	public void testFindByDemographie() {
+	    Demographie demo = new Demographie();
+	    demo.setIdDem(1L);
+	    List<Manga> mangas = mangaRepository.findByDemographie(demo);
+	    for (Manga m : mangas) {
+	        System.out.println(m);
+	    }
+	}
+	
+	@Test
+	public void findByDemographieIdDem() {
+	    List<Manga> mangas = mangaRepository.findByDemographieIdDem(2L);
+	    for (Manga m : mangas) {
+	        System.out.println(m);
+	    }
+	}
+	
+	@Test
+	public void testFindByOrderByNomMangaAsc() {
+	    List<Manga> mangas = mangaRepository.findByOrderByNomMangaAsc();
+	    for (Manga m : mangas) {
+	        System.out.println(m);
+	    }
+	}
+	
+	@Test
+	public void testTrierMangasNomsPrix() {
+	    List<Manga> mangas = mangaRepository.trierMangasNomsPrix();
+	    for (Manga m : mangas) {
+	        System.out.println(m);
+	    }
+	}
+
+
+
+
+
+
+
+
+	
+	
 
 }
 

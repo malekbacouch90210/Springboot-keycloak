@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.data.domain.Page;
 
+import com.malek.mangas.entities.Demographie;
 import com.malek.mangas.entities.Manga;
 
 public interface MangaService {
@@ -19,7 +20,20 @@ public interface MangaService {
 
 	List<Manga> getAllMangas();
 	
-	Page<Manga> getAllMangasParPage(int page, int size) {
-		
-	}
+	Page<Manga> getAllMangasParPage(int page, int size);
+	
+	List<Manga> findByNomManga(String nom);
+	
+    List<Manga> findByNomMangaContains(String nom);
+    
+    List<Manga> findByNomPrix(String nom, Double prix);
+    
+    List<Manga> findByDemographie(Demographie demographie);
+    
+    List<Manga> findByDemographieIdDem(Long id);
+    
+    List<Manga> findByOrderByNomMangaAsc();
+    
+    List<Manga> trierMangasNomsPrix();
+	
 }

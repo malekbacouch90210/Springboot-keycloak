@@ -5,6 +5,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
+
+import com.malek.mangas.entities.Demographie;
 import com.malek.mangas.entities.Manga;
 import com.malek.mangas.repos.MangaRepository;
 
@@ -47,6 +49,43 @@ public class MangaServiceImpl implements MangaService {
 	public Page<Manga> getAllMangasParPage(int page, int size) {
 		return mangaRepository.findAll(PageRequest.of(page, size));
 	}
+	
+	@Override
+	public List<Manga> findByNomManga(String nom) {
+	    return mangaRepository.findByNomManga(nom);
+	}
+
+	@Override
+	public List<Manga> findByNomMangaContains(String nom) {
+	    return mangaRepository.findByNomMangaContains(nom);
+	}
+
+	@Override
+	public List<Manga> findByNomPrix(String nom, Double prix) {
+	    return mangaRepository.findByNomPrix(nom, prix);
+	}
+
+	@Override
+	public List<Manga> findByDemographie(Demographie demographie) {
+	    return mangaRepository.findByDemographie(demographie);
+	}
+
+	@Override
+	public List<Manga> findByDemographieIdDem(Long id) {
+	    return mangaRepository.findByDemographieIdDem(id);
+	}
+
+	@Override
+	public List<Manga> findByOrderByNomMangaAsc() {
+	    return mangaRepository.findByOrderByNomMangaAsc();
+	}
+
+	@Override
+	public List<Manga> trierMangasNomsPrix() {
+	    return mangaRepository.trierMangasNomsPrix();
+	}
+
+
 	
 	
 }

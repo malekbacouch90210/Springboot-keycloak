@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class Manga {
@@ -14,6 +15,9 @@ public class Manga {
 	private String nomManga;
 	private Double prixManga;
 	private Date dateCreation;
+	@ManyToOne
+	private Demographie demographie;
+
 
 	public Manga() {
 		super();
@@ -57,6 +61,14 @@ public class Manga {
 	public void setDateCreation(Date dateCreation) {
 		this.dateCreation = dateCreation;
 	}
+	public Demographie getDemographie() {
+	    return demographie;
+	}
+
+	public void setDemographie(Demographie demographie) {
+	    this.demographie = demographie;
+	}
+
 
 	@Override
 	public String toString() {
