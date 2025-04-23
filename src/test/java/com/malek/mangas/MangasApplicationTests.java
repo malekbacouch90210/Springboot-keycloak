@@ -80,7 +80,7 @@ class MangasApplicationTests {
 	@Test
 	public void testFindByDemographie() {
 	    Demographie demo = new Demographie();
-	    demo.setIdDem(1L);
+	    /*demo.setIdDem(1L);*/
 	    List<Manga> mangas = mangaRepository.findByDemographie(demo);
 	    for (Manga m : mangas) {
 	        System.out.println(m);

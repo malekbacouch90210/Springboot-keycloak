@@ -29,45 +29,11 @@ public class Demographie {
     @OneToMany(mappedBy = "demographie")
     private List<Manga> mangas;
 
-    public Demographie() {}
+	
 
-    public Demographie(String nomDem, String descriptionDem, List<Manga> mangas) {
-        super();
-        this.nomDem = nomDem;
-        this.descriptionDem = descriptionDem;
-        this.mangas = mangas;
-    }
 
-    public Long getIdDem() {
-        return idDem;
-    }
+    
 
-    public void setIdDem(Long idDem) {
-        this.idDem = idDem;
-    }
-
-    public String getNomDem() {
-        return nomDem;
-    }
-
-    public void setNomDem(String nomDem) {
-        this.nomDem = nomDem;
-    }
-
-    public String getDescriptionDem() {
-        return descriptionDem;
-    }
-
-    public void setDescriptionDem(String descriptionDem) {
-        this.descriptionDem = descriptionDem;
-    }
-
-    public List<Manga> getMangas() {
-        return mangas;
-    }
-
-    public void setMangas(List<Manga> mangas) {
-        this.mangas = mangas;
-    }
+    
 }
 

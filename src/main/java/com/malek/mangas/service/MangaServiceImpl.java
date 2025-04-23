@@ -8,12 +8,16 @@ import org.springframework.stereotype.Service;
 
 import com.malek.mangas.entities.Demographie;
 import com.malek.mangas.entities.Manga;
+import com.malek.mangas.repos.DemographieRepository;
 import com.malek.mangas.repos.MangaRepository;
 
 @Service
 public class MangaServiceImpl implements MangaService {
 	@Autowired
 	MangaRepository mangaRepository;
+	
+	@Autowired
+	DemographieRepository demographieRepository;
 
 	@Override
 	public Manga saveManga(Manga m) {
@@ -84,6 +88,14 @@ public class MangaServiceImpl implements MangaService {
 	public List<Manga> trierMangasNomsPrix() {
 	    return mangaRepository.trierMangasNomsPrix();
 	}
+	
+	
+
+	@Override
+	public List<Demographie> getAllDemographies() {
+	    return demographieRepository.findAll();
+	}
+
 
 
 	

@@ -35,5 +35,8 @@ public interface MangaService {
     List<Manga> findByOrderByNomMangaAsc();
     
     List<Manga> trierMangasNomsPrix();
+    
+    List<Demographie> getAllDemographies();
+
 	
 }
