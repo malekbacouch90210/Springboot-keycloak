@@ -51,8 +51,8 @@ public class MangaController {
 
     @RequestMapping("/showCreate")
     public String showCreate(ModelMap modelMap) {
-    	List<Demographie> dems = mangaService.getAllDemographies();
     	modelMap.addAttribute("manga", new Manga());
+    	List<Demographie> dems = mangaService.getAllDemographies();
     	modelMap.addAttribute("mode", "new");
     	modelMap.addAttribute("demographies", dems);
         return "formManga";
@@ -76,6 +76,7 @@ public class MangaController {
             Page<Manga> mangas = mangaService.getAllMangasParPage(page, size);
             currentPage = mangas.getTotalPages()-1;
         }
+        else
             currentPage=page;
         return ("redirect:/listeMangas?page="+currentPage+"&size="+size);
     }
@@ -88,21 +89,24 @@ public class MangaController {
 		mangaService.deleteMangaById(id);
 		Page<Manga> mangas = mangaService.getAllMangasParPage(page, size);
 		modelMap.addAttribute("mangas", mangas);
-		modelMap.addAttribute("pages", new int[mangas.getTotalPages()]);
+		modelMap.addAttribute("page", new int[mangas.getTotalPages()]);
 		modelMap.addAttribute("currentPage", page);
 		modelMap.addAttribute("size", size);
-
 		return "listeMangas";
 	}
 
 
     @RequestMapping("/modifierManga")
-    public String editerManga(@RequestParam("id") Long id, ModelMap modelMap) {
+    public String editerManga(@RequestParam("id") Long id, ModelMap modelMap,
+    		@RequestParam(name = "page", defaultValue = "0") int page,
+			@RequestParam(name = "size", defaultValue = "2") int size) {
     	List<Demographie> dems = mangaService.getAllDemographies();
 		Manga m = mangaService.getManga(id);
 		modelMap.addAttribute("manga", m);
 		modelMap.addAttribute("mode", "edit");
 		modelMap.addAttribute("demographies", dems);
+		modelMap.addAttribute("page", page);
+		modelMap.addAttribute("size", size);
 		return "formManga"; 
 	}
 

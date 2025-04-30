@@ -24,7 +24,7 @@ public class Manga {
 	private Long idManga;
 	
 	@NotNull
-	@Size (min = 4,max = 15)
+	@Size (min = 4,max = 100)
 	private String nomManga;
 	
 	@Min(value = 5)
