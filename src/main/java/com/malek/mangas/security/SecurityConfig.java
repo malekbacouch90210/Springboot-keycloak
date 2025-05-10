@@ -19,27 +19,30 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 	
 	@Bean
-	SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception {
-		http.authorizeHttpRequests((requests) -> requests
-				.requestMatchers("/showCreate", "/saveManga").hasAnyAuthority("ADMIN", "AGENT")
-				.requestMatchers("/modifierManga", "/supprimerManga").hasAnyAuthority("ADMIN")
-				.requestMatchers("/listeMangas").hasAnyAuthority("ADMIN", "AGENT", "USER")
-				.requestMatchers("/login","/webjars/**").permitAll()
-				.anyRequest().authenticated())
-//				.formLogin(Customizer.withDefaults())
-				.formLogin((formLogin) -> formLogin
-				.loginPage("/login")
-				.defaultSuccessUrl("/") )
-				.httpBasic(Customizer.withDefaults())
-				.exceptionHandling((exception)-> exception.accessDeniedPage("/accessDenied"));
-		return http.build();
-	}
-	
-	@Bean
-	public PasswordEncoder passwordEncoder() {
-		return new BCryptPasswordEncoder();
-		
-	}
+	SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception
+	{
+	    http
+	    .csrf(csrf -> csrf.disable())  // Explicitly disable CSRF(Cross-Site Request Forgery)
+	    .authorizeHttpRequests(requests -> requests
+	        .requestMatchers("/api/**").permitAll()  
+	        .requestMatchers("/showCreate","/savePc","/listePcs").hasAnyAuthority("ADMIN","AGENT")
+	        .requestMatchers("/modifierPc","/supprimerPc").hasAuthority("ADMIN")
+	        .requestMatchers("/login","/webjars/**").permitAll()
+	        .anyRequest().authenticated())
+	    .formLogin(formLogin -> formLogin
+	        .loginPage("/login")
+	        .defaultSuccessUrl("/"))
+	    .httpBasic(Customizer.withDefaults())
+	    .exceptionHandling(exception ->
+	        exception.accessDeniedPage("/accessDenied"));
+
+	    return http.build();
+	} 
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
 	
 	/*@Bean
 	public UserDetailsService userDetailsService(DataSource dataSource) {

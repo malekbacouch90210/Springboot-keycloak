@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.malek.mangas.dto.MangaDTO;
 import com.malek.mangas.entities.Manga;
 import com.malek.mangas.service.MangaService;
 
@@ -20,24 +22,25 @@ public class MangaRESTController {
     MangaService mangaService;
 
     @RequestMapping(method = RequestMethod.GET)
-    public List<Manga> getAllMangas() {
+    public List<MangaDTO> getAllMangas() {
         return mangaService.getAllMangas();
     }
     
     @RequestMapping(value="/{id}", method = RequestMethod.GET)
-    public Manga getMangaById(@PathVariable("id") Long id) {
+    public MangaDTO getMangaById(@PathVariable("id") Long id) {
         return mangaService.getManga(id);
     }
     
     @RequestMapping(method = RequestMethod.POST)
-    public Manga createManga(@RequestBody Manga manga) {
-        return mangaService.saveManga(manga);
+    public MangaDTO createManga(@RequestBody MangaDTO mangaDTO) {
+        return mangaService.saveManga(mangaDTO);
     }
-    
+
     @RequestMapping(method = RequestMethod.PUT)
-    public Manga updateManga(@RequestBody Manga manga) {
-        return mangaService.updateManga(manga);
+    public MangaDTO updateManga(@RequestBody MangaDTO mangaDTO) {
+        return mangaService.updateManga(mangaDTO);
     }
+
     
     @RequestMapping(value="/{id}", method = RequestMethod.DELETE)
     public void deleteManga(@PathVariable("id") Long id) {
