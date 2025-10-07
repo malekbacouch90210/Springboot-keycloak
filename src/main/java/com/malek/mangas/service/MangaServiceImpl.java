@@ -1,43 +1,29 @@
 package com.malek.mangas.service;
 
 import java.util.List;
-import java.util.stream.Collectors;
-
-import org.modelmapper.ModelMapper;
-import org.modelmapper.convention.MatchingStrategies;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
-import com.malek.mangas.dto.MangaDTO;
 import com.malek.mangas.entities.Demographie;
 import com.malek.mangas.entities.Manga;
-import com.malek.mangas.repos.DemographieRepository;
 import com.malek.mangas.repos.MangaRepository;
 
 @Service
 public class MangaServiceImpl implements MangaService {
 	@Autowired
 	MangaRepository mangaRepository;
-	
-	@Autowired
-	DemographieRepository demographieRepository;
-	
-	@Autowired
-	ModelMapper modelMapper;
 
 	@Override
-	public MangaDTO saveManga(MangaDTO m) {
-	    return convertEntityToDto(mangaRepository.save(convertDtoToEntity(m)));
+	public Manga saveManga(Manga m) {
+		return mangaRepository.save(m);
 	}
-
 
 	@Override
-	public MangaDTO updateManga(MangaDTO m) {
-	    return convertEntityToDto(mangaRepository.save(convertDtoToEntity(m)));
+	public Manga updateManga(Manga m) {
+		return mangaRepository.save(m);
 	}
-
 
 	@Override
 	public void deleteManga(Manga m) {
@@ -50,26 +36,14 @@ public class MangaServiceImpl implements MangaService {
 	}
 
 	@Override
-	public MangaDTO getManga(Long id) {
-	    return convertEntityToDto(mangaRepository.findById(id).get());
+	public Manga getManga(Long id) {
+		return mangaRepository.findById(id).get();
 	}
 
 	@Override
-	public List<MangaDTO> getAllMangas() {
-	    return mangaRepository.findAll().stream()
-	        .map(this::convertEntityToDto)
-	        .collect(Collectors.toList());
-
-	    // OU BIEN
-	    /*
-	    List<Manga> mangas = mangaRepository.findAll();
-	    List<MangaDTO> listMangaDto = new ArrayList<>(mangas.size());
-	    for (Manga m : mangas)
-	        listMangaDto.add(convertEntityToDto(m));
-	    return listMangaDto;
-	    */
+	public List<Manga> getAllMangas() {
+		return mangaRepository.findAll();
 	}
-
 
 	@Override
 	public Page<Manga> getAllMangasParPage(int page, int size) {
@@ -110,36 +84,6 @@ public class MangaServiceImpl implements MangaService {
 	public List<Manga> trierMangasNomsPrix() {
 	    return mangaRepository.trierMangasNomsPrix();
 	}
-	
-	
-
-	@Override
-	public List<Demographie> getAllDemographies() {
-	    return demographieRepository.findAll();
-	}
-	
-	@Override
-	public MangaDTO convertEntityToDto(Manga manga) {
-		modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
-	    MangaDTO mangaDTO = modelMapper.map(manga, MangaDTO.class);
-	    return mangaDTO;
-	}
-	
-	@Override
-	public Manga convertDtoToEntity(MangaDTO mangaDto) {
-		Manga manga = new Manga();
-		manga = modelMapper.map(mangaDto, Manga.class);
-		return manga;
-//	    Manga manga = new Manga();
-//	    manga.setIdManga(mangaDto.getIdManga());
-//	    manga.setNomManga(mangaDto.getNomManga());
-//	    manga.setPrixManga(mangaDto.getPrixManga());
-//	    manga.setDateCreation(mangaDto.getDateCreation());
-//	    manga.setDemographie(mangaDto.getDemographie());
-//	    return manga;
-	}
-
-
 
 
 	

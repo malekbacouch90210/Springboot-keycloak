@@ -4,24 +4,21 @@ import java.util.List;
 
 import org.springframework.data.domain.Page;
 
-import com.malek.mangas.dto.MangaDTO;
 import com.malek.mangas.entities.Demographie;
 import com.malek.mangas.entities.Manga;
 
 public interface MangaService {
-	MangaDTO saveManga(MangaDTO m);
-	
-	MangaDTO getManga(Long id);
+	Manga saveManga(Manga m);
 
-	List<MangaDTO> getAllMangas();
-
-	MangaDTO updateManga(MangaDTO m);
+	Manga updateManga(Manga m);
 
 	void deleteManga(Manga m);
 
 	void deleteMangaById(Long id);
 
-	
+	Manga getManga(Long id);
+
+	List<Manga> getAllMangas();
 	
 	Page<Manga> getAllMangasParPage(int page, int size);
 	
@@ -38,14 +35,5 @@ public interface MangaService {
     List<Manga> findByOrderByNomMangaAsc();
     
     List<Manga> trierMangasNomsPrix();
-    
-    List<Demographie> getAllDemographies();
-    
-    MangaDTO convertEntityToDto(Manga manga);
-    
-    Manga convertDtoToEntity(MangaDTO mangaDto);
-
-
-
 	
 }
